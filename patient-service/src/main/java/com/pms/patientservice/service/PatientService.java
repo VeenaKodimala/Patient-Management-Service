@@ -1,0 +1,46 @@
+package com.pms.patientservice.service;
+
+import com.pms.patientservice.dto.PatientRequestDTO;
+import com.pms.patientservice.dto.PatientResponseDTO;
+import com.pms.patientservice.exception.EmailAlreadyExistsException;
+import com.pms.patientservice.mapper.PatientMapper;
+import com.pms.patientservice.model.Patient;
+import com.pms.patientservice.repository.PatientRepo;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+/*
+* This is the service layer where business logic is implemented. @Service annotation is used to mark this class as a service provider.
+* We will be creating a PatientRepo instance, which we will use to interact with the database .
+* Dependency Injection has been implemented by using constructor injection, by getting the patient_repo object as parameter. */
+
+@Service
+public class PatientService {
+    PatientRepo patientRepo;
+
+    public PatientService(PatientRepo patient_repo){
+        this.patientRepo = patient_repo;
+    }
+
+    public List<PatientResponseDTO> getAllPatients(){
+        try {
+            List<Patient> patients = patientRepo.findAll();
+
+            List<PatientResponseDTO> patientDTOs = patients.stream().map(patient -> PatientMapper.toPatientDTO(patient)).toList();
+            return patientDTOs;
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public PatientResponseDTO newPatient(PatientRequestDTO patientReqDTO){
+
+        if(patientRepo.existsByEmailId(patientReqDTO.getEmail())){
+            throw new EmailAlreadyExistsException("A patient with this email already exists: " + patientReqDTO.getEmail());
+        }
+
+        Patient p = patientRepo.save(PatientMapper.toPstientModel(patientReqDTO));
+        return PatientMapper.toPatientDTO(p);
+    }
+}

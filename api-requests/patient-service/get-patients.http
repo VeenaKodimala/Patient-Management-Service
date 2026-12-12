@@ -1,0 +1,4 @@
+### GET request for patient-service to retrieve all patients
+GET http://localhost:4000/api/v1/patients
+
+###
