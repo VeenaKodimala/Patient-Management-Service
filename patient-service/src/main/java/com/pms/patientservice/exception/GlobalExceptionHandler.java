@@ -34,4 +34,13 @@ public class GlobalExceptionHandler {
         errors.put("Email",ex.getMessage());
         return ResponseEntity.badRequest().body(errors);
     }
+
+    @ExceptionHandler
+    public ResponseEntity<Map<String,String>> handlePatientNotFoundException(PatientNotFoundException ex){
+        log.warn("Patient not found exception: {}",ex.getMessage());
+
+        Map<String,String> errors = new HashMap<>();
+        errors.put("message",ex.getMessage());
+        return ResponseEntity.badRequest().body(errors);
+    }
 }

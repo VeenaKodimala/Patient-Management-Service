@@ -3,12 +3,15 @@ package com.pms.patientservice.service;
 import com.pms.patientservice.dto.PatientRequestDTO;
 import com.pms.patientservice.dto.PatientResponseDTO;
 import com.pms.patientservice.exception.EmailAlreadyExistsException;
+import com.pms.patientservice.exception.PatientNotFoundException;
 import com.pms.patientservice.mapper.PatientMapper;
 import com.pms.patientservice.model.Patient;
 import com.pms.patientservice.repository.PatientRepo;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 
 /*
 * This is the service layer where business logic is implemented. @Service annotation is used to mark this class as a service provider.
@@ -42,5 +45,21 @@ public class PatientService {
 
         Patient p = patientRepo.save(PatientMapper.toPstientModel(patientReqDTO));
         return PatientMapper.toPatientDTO(p);
+    }
+
+    public PatientResponseDTO updatePatient(UUID id,PatientRequestDTO patientRequestDTO){
+
+        Patient p = patientRepo.findById(id).orElseThrow(() -> new PatientNotFoundException("Patient doesn't Exists: ID: "+id));
+
+        if(patientRepo.existsByEmailId(patientRequestDTO.getEmail())){
+            throw new EmailAlreadyExistsException("A patient with this email already exists: " + patientRequestDTO.getEmail());
+        }
+        p.setPatientName(patientRequestDTO.getPatient_name());
+        p.setAddress(patientRequestDTO.getAddress());
+        p.setDob(LocalDate.parse(patientRequestDTO.getDob()));
+        p.setEmailId(patientRequestDTO.getEmail());
+
+        Patient updatedPatient = patientRepo.save(p);
+        return PatientMapper.toPatientDTO(updatedPatient);
     }
 }
