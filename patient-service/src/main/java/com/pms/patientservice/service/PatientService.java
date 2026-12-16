@@ -8,6 +8,7 @@ import com.pms.patientservice.mapper.PatientMapper;
 import com.pms.patientservice.model.Patient;
 import com.pms.patientservice.repository.PatientRepo;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.DeleteMapping;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -51,7 +52,7 @@ public class PatientService {
 
         Patient p = patientRepo.findById(id).orElseThrow(() -> new PatientNotFoundException("Patient doesn't Exists: ID: "+id));
 
-        if(patientRepo.existsByEmailId(patientRequestDTO.getEmail())){
+        if(patientRepo.existsByEmailIdAndUhidNot(patientRequestDTO.getEmail(),id)){
             throw new EmailAlreadyExistsException("A patient with this email already exists: " + patientRequestDTO.getEmail());
         }
         p.setPatientName(patientRequestDTO.getPatient_name());
@@ -62,4 +63,9 @@ public class PatientService {
         Patient updatedPatient = patientRepo.save(p);
         return PatientMapper.toPatientDTO(updatedPatient);
     }
+
+    public void deletePatient(UUID id){
+        patientRepo.deleteById(id);
+    }
+
 }

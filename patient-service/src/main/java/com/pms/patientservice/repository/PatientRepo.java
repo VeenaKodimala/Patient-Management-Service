@@ -9,4 +9,5 @@ import java.util.UUID;
 @Repository
 public interface PatientRepo extends JpaRepository<Patient, UUID> {
     boolean existsByEmailId(String email);
+    boolean existsByEmailIdAndUhidNot(String email,UUID uuid);
 }

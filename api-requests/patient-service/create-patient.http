@@ -3,11 +3,11 @@ POST http://localhost:4000/api/v1/patients
 Content-Type: application/json
 
 {
-    "patient_name": "Hannah Smith",
-    "email": "john.doe@example.com",
-    "address": "123 Main St, Anytown, USA",
-    "dob": "1990-01-01",
-    "reg_date": "2023-01-01"
+    "patient_name": "Tara Rahasya",
+    "email": "Tara@example.com",
+    "address": "Future",
+    "dob": "2005-01-01",
+    "reg_date": "2023-10-23"
 }
 
 ###

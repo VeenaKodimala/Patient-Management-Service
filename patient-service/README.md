@@ -32,3 +32,6 @@
 #### Request flow of Spring Boot application:
 ![img_2.png](img_2.png)
 
+#### How validation groups work in Spring Boot application:
+![img_3.png](img_3.png)
+
