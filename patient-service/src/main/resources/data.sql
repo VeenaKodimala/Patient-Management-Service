@@ -1,4 +1,14 @@
--- Ensure the 'patient' table exists
+-- -- -- Ensure the 'patient' table exists
+-- CREATE TABLE IF NOT EXISTS patient
+-- (
+--     id              UUID PRIMARY KEY,
+--     name            VARCHAR(255)        NOT NULL,
+--     email           VARCHAR(255) UNIQUE NOT NULL,
+--     address         VARCHAR(255)        NOT NULL,
+--     date_of_birth   DATE                NOT NULL,
+--     registered_date DATE                NOT NULL
+--     );
+
 -- Default file name for create statements is schema.sql,
 -- but we are using data.sql to insert initial data as well.
 -- Insert well-known UUids for specific patients
