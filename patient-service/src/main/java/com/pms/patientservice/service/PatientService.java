@@ -21,7 +21,7 @@ import java.util.UUID;
 
 @Service
 public class PatientService {
-    PatientRepo patientRepo;
+    private final PatientRepo patientRepo;
 
     public PatientService(PatientRepo patient_repo){
         this.patientRepo = patient_repo;

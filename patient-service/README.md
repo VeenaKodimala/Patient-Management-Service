@@ -2,6 +2,8 @@
 
 ![img.png](img.png)
 
+### PHASE-1 : Creating Patient-service REST API's
+
 1. Create patient-service module inside "Patient Management Service" project.
 2. Add the following dependencies in the pom.xml file of patient-service module:
    - spring web
@@ -35,3 +37,12 @@
 #### How validation groups work in Spring Boot application:
 ![img_3.png](img_3.png)
 
+### PHASE-2 : Integrating DOCKER with Spring Boot application
+
+- Create a Docker Image for PostGresql database using the official Postgres Docker image(top 3 dots -> Edit -> + -> Docker Image -> provide the necessary configs). Make sure Docker desktop is running on your machine.
+- Create a Docker file in the patient-service module to create a Docker image for the Spring Boot application. The Dockerfile should contain the necessary instructions to build the image. So, the flow is from Docker file -> Docker image -> Docker container.
+- Next, start both the DB and application docker containers.
+
+### PHASE - 3: Multiple Microservices, and their communication using GRPC
+- Client and server communication: RestAI, communication between microservices using GRPC.
+- This will further be continued in billing-service module.
