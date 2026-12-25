@@ -24,7 +24,9 @@ public class BillingGrpcService extends BillingServiceImplBase {
                 .setAccountId("Acct12345")
                 .setStatus("SUCCESS")
                 .build();
+        //onNext() method is used to send the response back to the client.
         respObserver.onNext(response);
+        //onCompleted() method is used to indicate that the response has been sent and the RPC call is complete.
         respObserver.onCompleted();
     }
 }
