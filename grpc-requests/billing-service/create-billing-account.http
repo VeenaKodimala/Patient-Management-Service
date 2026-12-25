@@ -1,7 +1,8 @@
-GRPC localhost:9001/BillingService/CreateBillingAccount
+
+GRPC localhost:8080/BillingService/CreateBillingAccount
 
 {
-  "patient_id": "87676789",
-    "patient_name": "Mirna Coliff",
+  "patientId": "87676789",
+  "patientName": "Mirna Coliff",
   "email": "mirna@gmail.com"
 }

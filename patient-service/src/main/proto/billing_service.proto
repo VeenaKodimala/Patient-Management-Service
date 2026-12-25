@@ -1,0 +1,28 @@
+//The below line indicates the syntax version of the proto file.
+syntax="proto3";
+
+//java_multiple_files option is used to generate separate Java files for each message/request type defined in the proto file. This helps in organizing the generated code better and avoids having a single large Java file with all the message types.
+option java_multiple_files=true;
+
+//java_package option is used to specify the package name for the generated Java classes. This helps in organizing the generated code and avoiding naming conflicts with other classes in the project.
+option java_package="billingservice";
+
+//service definition for the BillingService. It defines the RPC methods that can be called by clients to interact with the billing service, i.e for this module we have defined a single RPC method CreateBillingAccount which takes a BillingRequest message as input and returns a BillingResponse message as output.
+service BillingService {
+  rpc CreateBillingAccount(BillingRequest) returns (BillingResponse);
+    }
+
+//message definition for the BillingRequest. It defines the payload structure that will be sent by the client when calling the CreateBillingAccount RPC method. The BillingRequest message contains fields for patient_id, patient_name, and email, which are required to create a new billing account.
+
+//The unique numbers provided after the equal sign in each field definition (e.g., 1, 2, 3) are called field numbers. These numbers are used to identify the fields in the binary encoding of the message and should not be changed once they are assigned, as it may break backward compatibility with existing clients and servers that use the same proto definition. 1 represents the first field, 2 represents the second field, and so on. The field numbers must be unique within a message definition.
+//These unique Field numbers are used to identify the fields in the binary encoding of the message while serializing and deserializing.
+message BillingRequest  {
+  string patient_id = 1; // Unique identifier for the billing account
+  string patient_name = 2; // Name of the customer associated with the billing account
+  string email = 3; // Email address of the customer
+}
+
+message BillingResponse{
+  string account_id = 1; // Unique identifier for the billing account created
+  string status = 2; // Status of the billing account creation process (e.g., success, failure)
+}

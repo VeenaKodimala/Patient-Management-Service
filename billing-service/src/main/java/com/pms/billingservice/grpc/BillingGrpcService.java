@@ -13,8 +13,7 @@ public class BillingGrpcService extends BillingServiceImplBase {
 
     @Override
     public void createBillingAccount(billingservice.BillingRequest billingRequest, StreamObserver<billingservice.BillingResponse> respObserver){
-
-
+        log.info("========== RPC METHOD INVOKED ==========");
 
         log.info("Received billing request: {}", billingRequest.toString());
 

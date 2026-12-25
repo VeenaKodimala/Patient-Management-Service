@@ -1,12 +1,16 @@
 package com.pms.patientservice.service;
 
+import billingservice.BillingResponse;
 import com.pms.patientservice.dto.PatientRequestDTO;
 import com.pms.patientservice.dto.PatientResponseDTO;
 import com.pms.patientservice.exception.EmailAlreadyExistsException;
 import com.pms.patientservice.exception.PatientNotFoundException;
+import com.pms.patientservice.grpc.BillingServiceGRPCClient;
 import com.pms.patientservice.mapper.PatientMapper;
 import com.pms.patientservice.model.Patient;
 import com.pms.patientservice.repository.PatientRepo;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.DeleteMapping;
 
@@ -21,10 +25,13 @@ import java.util.UUID;
 
 @Service
 public class PatientService {
+    private static final Logger log = LoggerFactory.getLogger(PatientService.class);
     private final PatientRepo patientRepo;
+    private final BillingServiceGRPCClient billingServiceGRPCClient;
 
-    public PatientService(PatientRepo patient_repo){
+    public PatientService(PatientRepo patient_repo, BillingServiceGRPCClient billingServiceGRPCClient){
         this.patientRepo = patient_repo;
+        this.billingServiceGRPCClient=billingServiceGRPCClient;
     }
 
     public List<PatientResponseDTO> getAllPatients(){
@@ -40,11 +47,18 @@ public class PatientService {
 
     public PatientResponseDTO newPatient(PatientRequestDTO patientReqDTO){
 
+        log.info("Creating new patient with email: {}", patientReqDTO);
+
         if(patientRepo.existsByEmailId(patientReqDTO.getEmail())){
             throw new EmailAlreadyExistsException("A patient with this email already exists: " + patientReqDTO.getEmail());
         }
 
         Patient p = patientRepo.save(PatientMapper.toPstientModel(patientReqDTO));
+
+        BillingResponse patientAccCreationResponse = billingServiceGRPCClient.createPatientBillingAcc(p.getUhid().toString(), p.getPatientName(), p.getEmailId());
+
+        log.info("Billing account creation response for patient {}: {}", p.getUhid(), patientAccCreationResponse);
+
         return PatientMapper.toPatientDTO(p);
     }
 
