@@ -1,5 +1,7 @@
-### GET request to example server
-GET https://examples.http-client.intellij.net/get
-    ?generated-in=IntelliJ IDEA
+GRPC localhost:9001/BillingService/CreateBillingAccount
 
-###
+{
+  "patient_id": "87676789",
+    "patient_name": "Mirna Coliff",
+  "email": "mirna@gmail.com"
+}
