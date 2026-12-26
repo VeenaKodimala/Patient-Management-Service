@@ -6,6 +6,7 @@ import com.pms.patientservice.dto.PatientResponseDTO;
 import com.pms.patientservice.exception.EmailAlreadyExistsException;
 import com.pms.patientservice.exception.PatientNotFoundException;
 import com.pms.patientservice.grpc.BillingServiceGRPCClient;
+import com.pms.patientservice.kafka.KafkaProducer;
 import com.pms.patientservice.mapper.PatientMapper;
 import com.pms.patientservice.model.Patient;
 import com.pms.patientservice.repository.PatientRepo;
@@ -28,10 +29,13 @@ public class PatientService {
     private static final Logger log = LoggerFactory.getLogger(PatientService.class);
     private final PatientRepo patientRepo;
     private final BillingServiceGRPCClient billingServiceGRPCClient;
+    private final KafkaProducer kafkaProducer;
 
-    public PatientService(PatientRepo patient_repo, BillingServiceGRPCClient billingServiceGRPCClient){
+    public PatientService(PatientRepo patient_repo, BillingServiceGRPCClient billingServiceGRPCClient,KafkaProducer kafkaProducer){
         this.patientRepo = patient_repo;
         this.billingServiceGRPCClient=billingServiceGRPCClient;
+        this.kafkaProducer=kafkaProducer;
+
     }
 
     public List<PatientResponseDTO> getAllPatients(){
@@ -59,6 +63,7 @@ public class PatientService {
 
         log.info("Billing account creation response for patient {}: {}", p.getUhid(), patientAccCreationResponse);
 
+        kafkaProducer.sendEvent(p);
         return PatientMapper.toPatientDTO(p);
     }
 

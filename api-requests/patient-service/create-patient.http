@@ -3,9 +3,9 @@ POST http://localhost:4000/api/v1/patients
 Content-Type: application/json
 
 {
-  "patient_name": "Krishna",
-  "email": "Krishna@gmail.com",
-  "address": "AOT",
+  "patient_name": "Kafka User",
+  "email": "kafkaaccesstesting@gmail.com",
+  "address": "Kafka",
   "dob": "2026-11-26",
   "reg_date": "2026-12-26"
 }
