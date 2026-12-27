@@ -22,6 +22,7 @@ public class KafkaProducer {
         log.info("Sending patient event to Kafka: {}", patientEvent);
         try{
             //Here we are converting the PatientEvent object to a byte array using the toByteArray() method provided by Protocol Buffers. This is necessary because it is easier to send and receive byte arrays over Kafka, and it also ensures that the data is serialized in a compact format.
+           //the syntax is kafkaTemplate.send(topicname,key,value or message);
             kafkaTemplate.send("patient", patientEvent.toByteArray());
 
         } catch (Exception e){

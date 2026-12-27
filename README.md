@@ -419,7 +419,7 @@ grpc-requests/billing-service/create-billing-account.http
 
 ## Phase 6: KAFKA INTEGRATION
 
-###KAFKA ARCHITECTURE:
+### KAFKA ARCHITECTURE:
 ![img_1.png](img_1.png)
 ![img_2.png](img_2.png)
 - Kafka is a distributed streaming platform that allows you to publish and subscribe to streams of records, similar to a message queue or enterprise messaging system. It is designed for high throughput and scalability, making it suitable for building real-time data pipelines and streaming applications.
