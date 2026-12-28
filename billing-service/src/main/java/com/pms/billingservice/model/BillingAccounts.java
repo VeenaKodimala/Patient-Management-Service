@@ -19,7 +19,7 @@ public class BillingAccounts {
     private UUID uhid;
 
     @NotNull
-    private long account_id;
+    private String account_id;
 
     @NotNull
     private String account_status;
@@ -59,11 +59,11 @@ public class BillingAccounts {
         this.date_of_action = date_of_action;
     }
 
-    public long getAccount_id() {
+    public @NotNull String getAccount_id() {
         return account_id;
     }
 
-    public void setAccount_id(long account_id) {
+    public void setAccount_id(String account_id) {
         this.account_id = account_id;
     }
 

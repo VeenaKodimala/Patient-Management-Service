@@ -50,7 +50,7 @@ public class PatientController {
 
     /*Validator is used to tell spring that the validations should be applied to each variable, according to the groups that we are sending as params, and the groups we tagged for each variable in the Request DTO. If both matches, then the validatin applies.
     * Default.class will be applied to the variables where no group is tagged, even this will happen, when we send Default.class as param. But this freedon we will not have with @Valid. Bu default, all the validations will be applied.*/
-    @PostMapping
+    @PostMapping("new-patient")
     @Operation(summary = "Create patient", description = "Create a new patient in the database")
     public ResponseEntity<PatientResponseDTO> createPatient(@Validated({Default.class, CreatePatientValidationGroup.class}) @RequestBody PatientRequestDTO patientRequestDTO){
 

@@ -59,7 +59,7 @@ public class PatientService {
 
         Patient p = patientRepo.save(PatientMapper.toPstientModel(patientReqDTO));
 
-        BillingResponse patientAccCreationResponse = billingServiceGRPCClient.createPatientBillingAcc(p.getUhid().toString(), p.getPatientName(), p.getEmailId());
+        BillingResponse patientAccCreationResponse = billingServiceGRPCClient.createPatientBillingAcc(p.getPatientName(),p.getUhid().toString(), p.getEmailId());
 
         log.info("Billing account creation response for patient {}: {}", p.getUhid(), patientAccCreationResponse);
 
