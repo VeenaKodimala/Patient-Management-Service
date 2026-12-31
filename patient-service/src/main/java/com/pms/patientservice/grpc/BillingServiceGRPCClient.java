@@ -39,6 +39,4 @@ public class BillingServiceGRPCClient {
         return resp;
 
     }
-
-
 }

@@ -93,8 +93,27 @@ docker run -d --name kafka `
   -e KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1 `
   -e KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR=1 `
   -e KAFKA_TRANSACTION_STATE_LOG_MIN_ISR=1 `
+  -e KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS=0 `
   apache/kafka:latest
 ```
+
+The replication and rebalance settings are required for this single-broker setup:
+
+- `KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1` creates the internal
+  `__consumer_offsets` topic with one replica instead of the default that Kafka
+  expects in a multi-broker cluster.
+- `KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR=1` gives the transaction-state
+  log one replica in the one-broker cluster.
+- `KAFKA_TRANSACTION_STATE_LOG_MIN_ISR=1` sets the minimum in-sync replicas for
+  transaction-state writes to one.
+- `KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS=0` removes the initial group
+  rebalance delay for faster local consumer startup.
+
+Without the offsets setting, an existing broker configuration can log
+`INVALID_REPLICATION_FACTOR` when Kafka creates `__consumer_offsets` because it
+requires more replicas than the one registered broker can provide. The settings
+apply when the Kafka container starts; recreate the container if its environment
+was not included when it was originally created.
 
 ### 4. Create billing service
 
